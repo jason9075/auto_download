@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "Firefox M3U8 Auto Downloader",
+  "version": "1.0",
+  "description": "Download M3U8 from vv.god-ys.com via extension menu",
+  "permissions": [
+    "*://vv.god-ys.com/*",
+    "http://127.0.0.1:5000/*",
+    "tabs"
+  ],
+  "browser_action": {
+    "default_title": "M3U8 下載器設定",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://vv.god-ys.com/vodplay/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "m3u8autodownloader@god-ys-tools.local"
+    }
+  }
+}
